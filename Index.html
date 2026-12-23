@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Rey | Fábrica de Productos de Aseo y Esponjillas - Bucaramanga</title>
+  <style>
+    :root {
+      --azul: #0f3d6e;
+      --azul-oscuro: #092747;
+      --dorado: #e0a800;
+      --verde-wa: #25d366;
+      --verde-wa-hover: #1ebe5b;
+      --fondo: #f5f7fa;
+      --texto: #1f2937;
+      --gris: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+
+    /* Encabezado */
+    header {
+      background: #fff;
+      padding: 16px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--azul);
+      letter-spacing: 0.5px;
+    }
+
+    .logo span {
+      color: var(--dorado);
+    }
+
+    .btn-header {
+      background: var(--verde-wa);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .btn-header:hover {
+      background: var(--verde-wa-hover);
+    }
+
+    /* Portada / Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--azul) 0%, var(--azul-oscuro) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 80px 6%;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(224, 168, 0, 0.2);
+      color: #ffd54f;
+      border: 1px solid rgba(255, 213, 79, 0.4);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      max-width: 800px;
+      margin-inline: auto;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #dbeafe;
+      max-width: 650px;
+      margin: 0 auto 30px;
+    }
+
+    .btn-principal {
+      display: inline-block;
+      background: var(--verde-wa);
+      color: #fff;
+      text-decoration: none;
+      padding: 15px 30px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-principal:hover {
+      background: var(--verde-wa-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Secciones */
+    section {
+      padding: 64px 6%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .titulo-seccion {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .titulo-seccion h2 {
+      font-size: 2rem;
+      color: var(--azul);
+      margin-bottom: 8px;
+    }
+
+    .titulo-seccion p {
+      color: var(--gris);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Tarjetas de beneficios y productos */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+      border-top: 4px solid var(--dorado);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      color: var(--azul);
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      color: var(--gris);
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+    }
+
+    .btn-card {
+      display: inline-block;
+      text-align: center;
+      border: 2px solid var(--azul);
+      color: var(--azul);
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.2s;
+    }
+
+    .btn-card:hover {
+      background: var(--azul);
+      color: #fff;
+    }
+
+    /* Quiénes somos */
+    .nosotros {
+      background: #fff;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+
+    .nosotros h2 {
+      color: var(--azul);
+      margin-bottom: 14px;
+    }
+
+    .nosotros p {
+      color: #374151;
+      max-width: 750px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+
+    /* Cierre / Contacto */
+    .cta-final {
+      background: var(--azul);
+      color: #fff;
+      text-align: center;
+      padding: 60px 6%;
+      margin-top: 20px;
+    }
+
+    .cta-final h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .cta-final p {
+      color: #dbeafe;
+      margin-bottom: 26px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--azul-oscuro);
+      color: #9ca3af;
+      text-align: center;
+      padding: 20px 6%;
+      font-size: 0.9rem;
+    }
+
+    /* Botón flotante de WhatsApp */
+    .wa-flotante {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--verde-wa);
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      z-index: 200;
+    }
+
+    .wa-flotante:hover {
+      background: var(--verde-wa-hover);
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 14px 5%; }
+      .hero { padding: 60px 5%; }
+      .nosotros { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Encabezado -->
+  <header>
+    <a class="logo" href="#" style="display: flex; align-items: center; text-decoration: none;">
+  <img src="logo.png" alt="Artículos para el Aseo El Rey" style="height: 52px; width: auto;">
+</a>
+
+    <a class="btn-header" href="https://wa.me/573134317209?text=Hola%20El%20Rey,%20quiero%20informaci%C3%B3n%20sobre%20sus%20esponjillas%20y%20productos%20de%20aseo." target="_blank">
+      WhatsApp
+    </a>
+  </header>
+
+  <!-- Portada -->
+  <section class="hero" style="max-width: none;">
+    <div class="badge">📍 Fabricado en Bucaramanga, Santander</div>
+    <h1>Productos de aseo hechos para durar de verdad</h1>
+    <p>En <strong>El Rey</strong> fabricamos esponjillas y artículos de limpieza con la calidad y tradición de una empresa familiar santandereana. Atención al por mayor y al detal.</p>
+    <a class="btn-principal" href="https://wa.me/573134317209?text=Hola%20El%20Rey,%20me%20gustar%C3%ADa%20cotizar%20sus%20productos." target="_blank">
+      Cotizar por WhatsApp
+    </a>
+  </section>
+
+  <!-- Productos principales -->
+  <section>
